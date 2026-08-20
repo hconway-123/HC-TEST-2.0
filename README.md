@@ -19,16 +19,21 @@ This repo demonstrates the governed path from Notion Product Signal → human-ap
 
 ## Business value
 
-- Protect FleetOps renewal and unblock Kansas City/Memphis expansion by showing a credible fix path.
-- Reduce engineering rework by preserving source evidence and PRD context.
-- Improve operator safety trust by blocking invisible duplicate/conflicting commands.
+- **Protect FleetOps renewal** — unblock Kansas City/Memphis expansion by showing a credible fix path.
+- **Reduce engineering rework** — preserve source evidence and PRD context linked end-to-end.
+- **Improve operator safety trust** — block invisible duplicate/conflicting commands before execution.
+- **Audit trail** — every agent action is logged in Notion; humans retain merge authority.
 
 ## Prototype scope
 
-- Queue status payloads
-- Duplicate command dedupe within 10 seconds
-- Conflict detection for simultaneous route override submissions
-- Supervisor priority routing
+| Feature | Method | Description |
+|---------|--------|-------------|
+| Submit command | `submit()` | Returns `queued`, `duplicate_rejected`, or `conflict_rejected` with depth + estimated wait |
+| Duplicate dedupe | `submit()` | Same operator + robot + route rejected within a 10-second window |
+| Conflict detection | `submit()` | Conflicting routes for the same robot blocked; supervisor escalation path provided |
+| Supervisor priority | `submit()` | Supervisors bypass the conflict gate and are front-queued |
+| Queue visibility | `peek(robotId)` | Returns all pending commands for a robot |
+| Command processing | `dequeue(robotId)` | Removes and returns the next command for a robot (simulates processing) |
 
 ## Run locally
 
@@ -36,3 +41,9 @@ This repo demonstrates the governed path from Notion Product Signal → human-ap
 npm install
 npm test
 ```
+
+## Files
+
+- `src/commandQueue.ts` — `CommandQueueService` implementation
+- `tests/commandQueue.test.ts` — 7 unit tests covering all features
+- `package.json` — minimal test runner config

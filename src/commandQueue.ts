@@ -60,8 +60,24 @@ export class CommandQueueService {
     };
   }
 
+  /** Returns all queued commands for a given robot (queue visibility). */
+  peek(robotId: string): Command[] {
+    return this.queue.filter(c => c.robotId === robotId);
+  }
+
+  /**
+   * Removes and returns the next command for a robot (simulates processing).
+   * Returns undefined if no commands are queued for the robot.
+   */
+  dequeue(robotId: string): Command | undefined {
+    const idx = this.queue.findIndex(c => c.robotId === robotId);
+    if (idx === -1) return undefined;
+    const [command] = this.queue.splice(idx, 1);
+    return command;
+  }
+
   depth(robotId: string): number {
-    return this.queue.filter(command => command.robotId === robotId).length;
+    return this.queue.filter(c => c.robotId === robotId).length;
   }
 
   private key(command: Command): string {
