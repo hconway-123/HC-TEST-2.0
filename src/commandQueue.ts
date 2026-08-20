@@ -65,6 +65,17 @@ export class CommandQueueService {
     return this.queue.filter(c => c.robotId === robotId);
   }
 
+  /**
+   * Removes and returns the next command for a robot (simulates processing).
+   * Returns undefined if no commands are queued for the robot.
+   */
+  dequeue(robotId: string): Command | undefined {
+    const idx = this.queue.findIndex(c => c.robotId === robotId);
+    if (idx === -1) return undefined;
+    const [command] = this.queue.splice(idx, 1);
+    return command;
+  }
+
   depth(robotId: string): number {
     return this.queue.filter(c => c.robotId === robotId).length;
   }

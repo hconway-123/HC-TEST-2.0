@@ -26,13 +26,14 @@ This repo demonstrates the governed path from Notion Product Signal → human-ap
 
 ## Prototype scope
 
-| Feature | Description |
-|---------|-------------|
-| Queue status payloads | `queued`, `duplicate_rejected`, `conflict_rejected` with depth + estimated wait |
-| Duplicate dedupe | Same operator + robot + route rejected within a 10-second window |
-| Conflict detection | Conflicting routes for the same robot blocked; supervisor escalation path provided |
-| Supervisor priority | Supervisors can override the conflict gate and are front-queued |
-| Queue visibility | `peek(robotId)` returns all pending commands for a robot |
+| Feature | Method | Description |
+|---------|--------|-------------|
+| Submit command | `submit()` | Returns `queued`, `duplicate_rejected`, or `conflict_rejected` with depth + estimated wait |
+| Duplicate dedupe | `submit()` | Same operator + robot + route rejected within a 10-second window |
+| Conflict detection | `submit()` | Conflicting routes for the same robot blocked; supervisor escalation path provided |
+| Supervisor priority | `submit()` | Supervisors bypass the conflict gate and are front-queued |
+| Queue visibility | `peek(robotId)` | Returns all pending commands for a robot |
+| Command processing | `dequeue(robotId)` | Removes and returns the next command for a robot (simulates processing) |
 
 ## Run locally
 
@@ -44,5 +45,5 @@ npm test
 ## Files
 
 - `src/commandQueue.ts` — `CommandQueueService` implementation
-- `tests/commandQueue.test.ts` — unit tests (queue visibility, dedupe, conflict, supervisor, peek)
+- `tests/commandQueue.test.ts` — 7 unit tests covering all features
 - `package.json` — minimal test runner config

@@ -71,3 +71,25 @@ test('peek returns all queued commands for a robot', () => {
   const visible = queue.peek('robot-7');
   assert.equal(visible.length, 2);
 });
+
+test('dequeue removes and returns the next command for a robot', () => {
+  const queue = new CommandQueueService();
+
+  queue.submit(command({ operatorId: 'operator-1', submittedAt: 1_000 }));
+  queue.submit(command({
+    operatorId: 'operator-2',
+    route: { from: 'A1', to: 'B2' },
+    submittedAt: 15_000
+  }));
+
+  const next = queue.dequeue('robot-7');
+  assert.ok(next);
+  assert.equal(next.operatorId, 'operator-1');
+  assert.equal(queue.depth('robot-7'), 1);
+});
+
+test('dequeue returns undefined when no commands queued for robot', () => {
+  const queue = new CommandQueueService();
+  const result = queue.dequeue('robot-99');
+  assert.equal(result, undefined);
+});
