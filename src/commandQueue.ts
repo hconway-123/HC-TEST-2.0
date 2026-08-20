@@ -60,8 +60,13 @@ export class CommandQueueService {
     };
   }
 
+  /** Returns all queued commands for a given robot (queue visibility). */
+  peek(robotId: string): Command[] {
+    return this.queue.filter(c => c.robotId === robotId);
+  }
+
   depth(robotId: string): number {
-    return this.queue.filter(command => command.robotId === robotId).length;
+    return this.queue.filter(c => c.robotId === robotId).length;
   }
 
   private key(command: Command): string {
